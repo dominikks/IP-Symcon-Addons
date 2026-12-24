@@ -1,0 +1,67 @@
+{
+  "elements": [
+    {
+      "type": "ValidationTextBox",
+      "name": "MQTTTopic",
+      "caption": "MQTT topic"
+    },
+    {
+      "type": "NumberSpinner",
+      "name": "RefreshSeconds",
+      "caption": "Refresh interval (0 = disabled)",
+      "suffix": "s",
+      "minimum": 0
+    },
+    {
+      "type": "SelectVariable",
+      "validVariableTypes": [
+        1,
+        2
+      ],
+      "name": "PvPower",
+      "caption": "PV power"
+    },
+    {
+      "type": "SelectVariable",
+      "validVariableTypes": [
+        1,
+        2
+      ],
+      "name": "HousePower",
+      "caption": "House consumption"
+    },
+    {
+      "type": "SelectVariable",
+      "validVariableTypes": [
+        1,
+        2
+      ],
+      "name": "ServerPower",
+      "caption": "Server consumption"
+    },
+    {
+      "type": "SelectVariable",
+      "validVariableTypes": [
+        1,
+        2
+      ],
+      "name": "GridPower",
+      "caption": "Grid power"
+    },
+    {
+      "type": "SelectVariable",
+      "validVariableTypes": [
+        1
+      ],
+      "name": "Brightness",
+      "caption": "Brightness (0-255, optional)"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Button",
+      "label": "Update",
+      "onClick": "LMD_Update($id);"
+    }
+  ]
+}
