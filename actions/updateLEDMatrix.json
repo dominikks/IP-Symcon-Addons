@@ -1,0 +1,21 @@
+{
+  "id": "{3B9F2A0F-1E2D-49B3-A180-5092EAA011C8}",
+  "caption": "Update LED Matrix Display",
+  "category": "target",
+  "form": [],
+  "action": "LMD_Update($_IPS['TARGET']);",
+  "restrictions": {
+    "objectType": [
+      1
+    ],
+    "moduleID": [
+      "{0E002955-2D8F-43B3-AB61-E5A234545EDC}"
+    ]
+  },
+  "priority": 10,
+  "locale": {
+    "de": {
+      "Update LED Matrix Display": "LED-Matrix Display aktualisieren"
+    }
+  }
+}
