@@ -2,23 +2,15 @@
 
 class LEDMatrixDisplay extends IPSModule
 {
-  // Property names representing external variable IDs and their defaults (in Watts)
-  private static $Variables = [
-    ["PvPower", 0],
-    ["HousePower", 0],
-    ["ServerPower", 0],
-    ["GridPower", 0]
-  ];
-
   public function Create()
   {
     parent::Create();
 
     $this->RegisterPropertyString("MQTTTopic", "");
     $this->RegisterPropertyInteger("RefreshSeconds", 5);
-    foreach (static::$Variables as $var) {
-      $this->RegisterPropertyInteger($var[0], 0);
-    }
+    $this->RegisterPropertyInteger("PvPower", 0);
+    $this->RegisterPropertyInteger("ServerPower", 0);
+    $this->RegisterPropertyInteger("GridPower", 0);
     $this->RegisterPropertyInteger("Brightness", 0);
 
     $this->ConnectParent('{C6D2AEB3-6E1F-4B2E-8E69-3A1A00246850}');
@@ -31,6 +23,12 @@ class LEDMatrixDisplay extends IPSModule
     parent::ApplyChanges();
 
     $this->SetTimerInterval("Refresh", $this->ReadPropertyInteger("RefreshSeconds") * 1000);
+  }
+
+  private function ReadVariableOrDefault($propertyName, $default = 0)
+  {
+    $varid = $this->ReadPropertyInteger($propertyName);
+    return IPS_VariableExists($varid) ? GetValue($varid) : $default;
   }
 
   private function SendMQTT($payload)
@@ -76,12 +74,23 @@ class LEDMatrixDisplay extends IPSModule
 
   public function Update()
   {
-    $payload = [];
+    // PV meter reports generation as negative values (e.g. -500 -> 500 W)
+    $rawPvPower = $this->ReadVariableOrDefault("PvPower", 0);
+    $pvPower = max(0, -$rawPvPower);
 
-    foreach (static::$Variables as $var) {
-      $varid = $this->ReadPropertyInteger($var[0]);
-      $payload[$var[0]] = IPS_VariableExists($varid) ? GetValue($varid) : $var[1];
-    }
+    // Grid meter: positive = importing (usage), negative = exporting (supply)
+    $gridPower = $this->ReadVariableOrDefault("GridPower", 0);
+    $serverPower = $this->ReadVariableOrDefault("ServerPower", 0);
+
+    // Total house consumption = solar generation + net grid import
+    $housePower = max(0, $pvPower + $gridPower);
+
+    $payload = [
+      "PvPower" => $pvPower,
+      "HousePower" => $housePower,
+      "ServerPower" => $serverPower,
+      "GridPower" => $gridPower
+    ];
 
     // Only include Brightness when a variable is linked so the display keeps its default brightness otherwise
     $brightnessId = $this->ReadPropertyInteger("Brightness");

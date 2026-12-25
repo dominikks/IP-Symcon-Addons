@@ -3,10 +3,9 @@
     "de": {
       "MQTT topic": "MQTT Topic",
       "Refresh interval (0 = disabled)": "Aktualisierungsintervall (0 = deaktiviert)",
-      "PV power": "PV-Leistung",
-      "House consumption": "Hausverbrauch",
+      "PV power (negative = generation)": "PV-Leistung (negativ = Erzeugung)",
       "Server consumption": "Serververbrauch",
-      "Grid power": "Netzleistung",
+      "Grid power (positive = import)": "Netzleistung (positiv = Bezug)",
       "Brightness (0-255, optional)": "Helligkeit (0-255, optional)",
       "Update": "Aktualisieren"
     }
